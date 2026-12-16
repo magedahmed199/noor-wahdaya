@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المناسبات الإسلامية | منصتنا الإسلامية</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f7f5ed;
+    color: #183d32;
+}
+
+header {
+    background: #123b30;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #e5c477;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e5c477;
+}
+
+.language-btn {
+    background: #e5c477;
+    color: #123b30;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(135deg, #123b30, #1d5a45);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    color: #e5c477;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    line-height: 2;
+    color: #eee;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #777;
+    line-height: 2;
+}
+
+.search {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 22px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: #b99545;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filters button {
+    padding: 11px 19px;
+    border: 1px solid #1d5a45;
+    border-radius: 25px;
+    background: white;
+    color: #1d5a45;
+    cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #1d5a45;
+    color: white;
+}
+
+.events {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+}
+
+.event {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    border-bottom: 4px solid #c5a45c;
+    box-shadow: 0 5px 18px #00000008;
+    transition: .3s;
+}
+
+.event:hover {
+    transform: translateY(-5px);
+}
+
+.event-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.event h3 {
+    color: #174936;
+    margin-bottom: 12px;
+}
+
+.event p {
+    color: #777;
+    line-height: 2;
+    font-size: 14px;
+}
+
+.event-tag {
+    display: inline-block;
+    margin-top: 15px;
+    background: #eae6d8;
+    color: #174936;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.info {
+    background: #eae6d8;
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 45px;
+    line-height: 2.2;
+}
+
+.info h2 {
+    margin-bottom: 12px;
+}
+
+.empty {
+    display: none;
+    text-align: center;
+    padding: 35px;
+    color: #777;
+}
+
+footer {
+    background: #123b30;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 2;
+    margin-top: 60px;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☪ منصتنا الإسلامية</div>
+
+    <nav>
+        <a href="index.html" data-translate="home">الرئيسية</a>
+        <a href="quran.html" data-translate="quran">القرآن الكريم</a>
+        <a href="adhkar.html" data-translate="adhkar">الأذكار</a>
+        <a href="prayer.html" data-translate="prayer">الصلاة</a>
+        <a href="hadith.html" data-translate="hadith">الأحاديث</a>
+        <a href="library.html" data-translate="library">المكتبة</a>
+        <a href="events.html" data-translate="events">المناسبات</a>
+
+        <button class="language-btn" id="languageButton" onclick="toggleEventsLanguage()">
+            English
+        </button>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1 id="heroTitle">🌙 المناسبات الإسلامية</h1>
+    <p id="heroText">تعرف على الأيام والمناسبات المهمة في التقويم الهجري.</p>
+    <p id="heroDescription">مواسم للطاعة والعبادة والتقرب إلى الله.</p>
+</section>
+
+<main class="container">
+
+    <div class="section-title">
+        <h2 id="sectionTitle">المناسبات والأيام الإسلامية</h2>
+        <p id="sectionDescription">اكتشف فضل كل مناسبة وما يرتبط بها من أعمال وعبادات.</p>
+    </div>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="ابحث عن مناسبة إسلامية..."
+    >
+
+    <div class="filters">
+
+        <button class="active" data-category="all" onclick="filterEvents('all',this)">
+            الكل
+        </button>
+
+        <button data-category="feast" onclick="filterEvents('feast',this)">
+            الأعياد
+        </button>
+
+        <button data-category="worship" onclick="filterEvents('worship',this)">
+            مواسم العبادة
+        </button>
+
+        <button data-category="days" onclick="filterEvents('days',this)">
+            الأيام المباركة
+        </button>
+
+    </div>
+
+    <div class="events" id="events"></div>
+
+    <div class="empty" id="empty">
+        لم يتم العثور على مناسبات مطابقة.
+    </div>
+
+    <section class="info">
+        <h2 id="infoTitle">📅 معلومة مهمة</h2>
+
+        <p id="infoText1">
+            يعتمد التقويم الهجري على دورة القمر، ولذلك قد تختلف بداية الشهور والمناسبات الإسلامية من دولة لأخرى بحسب رؤية الهلال والجهة الرسمية المختصة.
+        </p>
+
+        <p id="infoText2">
+            احرص دائمًا على متابعة الإعلان الرسمي في بلدك لمعرفة المواعيد المؤكدة.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p id="footerTitle">☪ منصتنا الإسلامية</p>
+    <p id="footerText">اللهم بلغنا مواسم الخير والطاعة</p>
+</footer>
+
+<script src="language.js"></script>
+
+<script>
+
+// بيانات المناسبات الإسلامية
+
+const eventsData = [
+    {
+        title: "شهر رمضان المبارك",
+        englishTitle: "The Blessed Month of Ramadan",
+        category: "worship",
+        icon: "🌙",
+        description: "شهر الصيام والقيام وتلاوة القرآن، وهو شهر الرحمة والمغفرة والعتق من النار.",
+        englishDescription: "The month of fasting, night prayers, and Quran recitation. A month of mercy, forgiveness, and spiritual renewal."
+    },
+    {
+        title: "عيد الفطر",
+        englishTitle: "Eid al-Fitr",
+        category: "feast",
+        icon: "🎉",
+        description: "يأتي بعد انتهاء شهر رمضان، ويبدأ بصلاة العيد وإخراج زكاة الفطر قبل صلاة العيد.",
+        englishDescription: "Celebrated after Ramadan. It begins with Eid prayer, and Zakat al-Fitr is given before the prayer."
+    },
+    {
+        title: "عيد الأضحى",
+        englishTitle: "Eid al-Adha",
+        category: "feast",
+        icon: "🐑",
+        description: "عيد النحر في اليوم العاشر من ذي الحجة، ومن شعائره صلاة العيد والأضحية للقادر.",
+        englishDescription: "The Festival of Sacrifice on the tenth of Dhul Hijjah, marked by Eid prayer and sacrifice for those able."
+    },
+    {
+        title: "يوم عرفة",
+        englishTitle: "Day of Arafah",
+        category: "worship",
+        icon: "🕋",
+        description: "اليوم التاسع من ذي الحجة، وله فضل عظيم، ويستحب لغير الحاج صيامه.",
+        englishDescription: "The ninth day of Dhul Hijjah. It is a blessed day, and fasting is recommended for those not performing Hajj."
+    },
+    {
+        title: "الأيام العشر من ذي الحجة",
+        englishTitle: "The First Ten Days of Dhul Hijjah",
+        category: "worship",
+        icon: "⭐",
+        description: "أيام فاضلة يشرع فيها الإكثار من الذكر والعمل الصالح.",
+        englishDescription: "Blessed days in which Muslims are encouraged to increase remembrance of Allah and good deeds."
+    },
+    {
+        title: "يوم عاشوراء",
+        englishTitle: "Day of Ashura",
+        category: "days",
+        icon: "🤲",
+        description: "اليوم العاشر من شهر المحرم، ويستحب صيامه مع يوم قبله أو بعده.",
+        englishDescription: "The tenth day of Muharram. Fasting it along with the day before or after is recommended."
+    },
+    {
+        title: "الأيام البيض",
+        englishTitle: "The White Days",
+        category: "days",
+        icon: "🌕",
+        description: "اليوم الثالث عشر والرابع عشر والخامس عشر من كل شهر هجري، ويستحب صيامها.",
+        englishDescription: "The 13th, 14th, and 15th days of each Hijri month. Fasting these days is recommended."
+    },
+    {
+        title: "رأس السنة الهجرية",
+        englishTitle: "Islamic New Year",
+        category: "days",
+        icon: "📅",
+        description: "بداية شهر المحرم، وهو أول شهور السنة الهجرية.",
+        englishDescription: "The beginning of Muharram, the first month of the Hijri calendar."
+    },
+    {
+        title: "المولد النبوي",
+        englishTitle: "Mawlid al-Nabi",
+        category: "days",
+        icon: "🕌",
+        description: "تُقام في بعض البلدان مناسبات للتذكير بسيرة النبي محمد ﷺ، وتختلف أحكام الاحتفال به بين العلماء.",
+        englishDescription: "Some communities hold events remembering the life of Prophet Muhammad ﷺ. Scholars differ on the ruling of celebrating it."
+    },
+    {
+        title: "ليلة القدر",
+        englishTitle: "Laylat al-Qadr",
+        category: "worship",
+        icon: "✨",
+        description: "ليلة عظيمة في العشر الأواخر من رمضان، والعمل الصالح فيها خير من ألف شهر.",
+        englishDescription: "A magnificent night in the last ten nights of Ramadan. Worship on this night is better than a thousand months."
+    }
+];
+
+// ترجمات الصفحة
+
+const eventsTranslations = {
+
+    ar: {
+        heroTitle: "🌙 المناسبات الإسلامية",
+        heroText: "تعرف على الأيام والمناسبات المهمة في التقويم الهجري.",
+        heroDescription: "مواسم للطاعة والعبادة والتقرب إلى الله.",
+        sectionTitle: "المناسبات والأيام الإسلامية",
+        sectionDescription: "اكتشف فضل كل مناسبة وما يرتبط بها من أعمال وعبادات.",
+        search: "ابحث عن مناسبة إسلامية...",
+        categories: {
+            all: "الكل",
+            feast: "الأعياد",
+            worship: "مواسم العبادة",
+            days: "الأيام المباركة"
+        },
+        tags: {
+            feast: "عيد إسلامي",
+            worship: "موسم عبادة",
+            days: "يوم إسلامي"
+        },
+        empty: "لم يتم العثور على مناسبات مطابقة.",
+        infoTitle: "📅 معلومة مهمة",
+        infoText1: "يعتمد التقويم الهجري على دورة القمر، ولذلك قد تختلف بداية الشهور والمناسبات الإسلامية من دولة لأخرى بحسب رؤية الهلال والجهة الرسمية المختصة.",
+        infoText2: "احرص دائمًا على متابعة الإعلان الرسمي في بلدك لمعرفة المواعيد المؤكدة.",
+        footerTitle: "☪ منصتنا الإسلامية",
+        footerText: "اللهم بلغنا مواسم الخير والطاعة"
+    },
+
+    en: {
+        heroTitle: "🌙 Islamic Occasions",
+        heroText: "Discover important days and occasions in the Hijri calendar.",
+        heroDescription: "Seasons of worship, devotion, and drawing closer to Allah.",
+        sectionTitle: "Islamic Occasions and Special Days",
+        sectionDescription: "Discover the virtues of each occasion and its recommended acts of worship.",
+        search: "Search for an Islamic occasion...",
+        categories: {
+            all: "All",
+            feast: "Eids",
+            worship: "Seasons of Worship",
+            days: "Blessed Days"
+        },
+        tags: {
+            feast: "Islamic Eid",
+            worship: "Season of Worship",
+            days: "Islamic Day"
+        },
+        empty: "No matching occasions were found.",
+        infoTitle: "📅 Important Information",
+        infoText1: "The Hijri calendar is based on the lunar cycle. Therefore, the beginning of months and Islamic occasions may vary between countries depending on moon sighting and official authorities.",
+        infoText2: "Always follow official announcements in your country for confirmed dates.",
+        footerTitle: "☪ Our Islamic Platform",
+        footerText: "O Allah, allow us to reach the blessed seasons of goodness and worship."
+    }
+
+};
+
+let currentCategory = "all";
+
+// اللغة الحالية
+
+function getEventsLanguage() {
+    return localStorage.getItem("islamicLanguage") || "ar";
+}
+
+// تغيير اللغة
+
+function toggleEventsLanguage() {
+
+    const next = getEventsLanguage() === "ar" ? "en" : "ar";
+
+    localStorage.setItem("islamicLanguage", next);
+
+    if (typeof applyLanguage === "function") {
+        applyLanguage(next);
+    }
+
+    updateEventsLanguage();
+}
+
+// تطبيق اللغة
+
+function updateEventsLanguage() {
+
+    const lang = getEventsLanguage();
+    const t = eventsTranslations[lang] || eventsTranslations.ar;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("heroTitle").textContent = t.heroTitle;
+    document.getElementById("heroText").textContent = t.heroText;
+    document.getElementById("heroDescription").textContent = t.heroDescription;
+
+    document.getElementById("sectionTitle").textContent = t.sectionTitle;
+    document.getElementById("sectionDescription").textContent = t.sectionDescription;
+
+    document.getElementById("search").placeholder = t.search;
+
+    document.getElementById("empty").textContent = t.empty;
+
+    document.getElementById("infoTitle").textContent = t.infoTitle;
+    document.getElementById("infoText1").textContent = t.infoText1;
+    document.getElementById("infoText2").textContent = t.infoText2;
+
+    document.getElementById("footerTitle").textContent = t.footerTitle;
+    document.getElementById("footerText").textContent = t.footerText;
+
+    document.getElementById("languageButton").textContent =
+        lang === "ar" ? "English" : "العربية";
+
+    document.querySelectorAll(".filters button").forEach(button => {
+        button.textContent = t.categories[button.dataset.category];
+    });
+
+    displayEvents();
+}
+
+// عرض المناسبات
+
+function displayEvents() {
+
+    const lang = getEventsLanguage();
+    const t = eventsTranslations[lang] || eventsTranslations.ar;
+
+    const search = document.getElementById("search").value.trim().toLowerCase();
+
+    const container = document.getElementById("events");
+    const empty = document.getElementById("empty");
+
+    container.innerHTML = "";
+
+    const results = eventsData.filter(event => {
+
+        const categoryMatch =
+            currentCategory === "all" ||
+            event.category === currentCategory;
+
+        const searchableText = [
+            event.title,
+            event.description,
+            event.englishTitle,
+            event.englishDescription
+        ].join(" ").toLowerCase();
+
+        const searchMatch = searchableText.includes(search);
+
+        return categoryMatch && searchMatch;
+    });
+
+    results.forEach(event => {
+
+        const card = document.createElement("article");
+        card.className = "event";
+
+        const icon = document.createElement("div");
+        icon.className = "event-icon";
+        icon.textContent = event.icon;
+
+        const title = document.createElement("h3");
+        title.textContent =
+            lang === "ar" ? event.title : event.englishTitle;
+
+        const description = document.createElement("p");
+        description.textContent =
+            lang === "ar" ? event.description : event.englishDescription;
+
+        const tag = document.createElement("span");
+        tag.className = "event-tag";
+        tag.textContent = t.tags[event.category];
+
+        card.append(icon, title, description, tag);
+        container.appendChild(card);
+    });
+
+    empty.style.display = results.length ? "none" : "block";
+}
+
+// تصنيف المناسبات
+
+function filterEvents(category, button) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    displayEvents();
+}
+
+// البحث
+
+document.getElementById("search")
+    .addEventListener("input", displayEvents);
+
+// تشغيل الصفحة
+
+updateEventsLanguage();
+
+</script>
+
+</body>
+</html>

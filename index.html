@@ -1,0 +1,1057 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071f1a">
+<title>نور وهداية | منصتنا الإسلامية</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+  --dark:#071f1a;--dark2:#0d3027;--green:#155c45;
+  --gold:#d8b66a;--gold-light:#f1d99b;--cream:#f5f6f1;
+  --white:#fff;--muted:#87958c;--border:#e9ede7;
+  --shadow:0 12px 35px rgba(7,31,26,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:#183d32;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:min(1160px,92%);margin:auto}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:1000;background:rgba(7,31,26,.97);backdrop-filter:blur(15px);border-bottom:1px solid rgba(216,182,106,.16)}
+.navbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:11px;color:white;font-size:19px;font-weight:900;white-space:nowrap}
+.logo-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(216,182,106,.5);border-radius:14px;color:var(--gold);font-size:21px}
+.nav-links{display:flex;align-items:center;gap:20px;list-style:none}
+.nav-links a{color:#d8e2dc;font-size:12px;font-weight:700;transition:.25s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.language-btn{border:1px solid rgba(216,182,106,.55);background:transparent;color:var(--gold-light);padding:8px 16px;border-radius:30px;cursor:pointer;font-weight:800}
+.language-btn:hover{background:var(--gold);color:var(--dark)}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:23px;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 25%,rgba(38,112,81,.38),transparent 45%),radial-gradient(ellipse at 10% 90%,rgba(216,182,106,.12),transparent 40%),linear-gradient(130deg,#071f1a,#0d3529 65%,#102d25);color:white;padding:65px 0 105px}
+.hero:before{content:"";position:absolute;inset:0;opacity:.09;background-image:linear-gradient(45deg,transparent 47%,#d8b66a 48%,transparent 49%),linear-gradient(-45deg,transparent 47%,#d8b66a 48%,transparent 49%);background-size:55px 55px;mask-image:linear-gradient(to left,black,transparent 75%);pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid rgba(216,182,106,.35);border-radius:30px;color:var(--gold-light);font-size:12px;background:rgba(255,255,255,.04);margin-bottom:22px}
+.hero h1{font-size:clamp(35px,5vw,58px);font-weight:900;line-height:1.5}
+.hero h1 span{color:var(--gold)}
+.hero-subtitle{font-family:'Amiri',serif;font-size:clamp(23px,3vw,31px);color:var(--gold-light);margin:7px 0 15px}
+.hero p{color:#d3e0d8;line-height:2.2;font-size:14px;max-width:620px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 23px;border-radius:11px;font-weight:800;font-size:13px;transition:.25s}
+.btn-primary{background:linear-gradient(135deg,#e8ca82,#c7a251);color:#142c22;box-shadow:0 8px 22px rgba(216,182,106,.16)}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-outline{border:1px solid rgba(255,255,255,.35);color:white}
+.btn-outline:hover{background:white;color:var(--dark)}
+.hero-decoration{position:absolute;left:8%;top:50%;transform:translateY(-50%);width:270px;height:270px;border:1px solid rgba(216,182,106,.23);border-radius:50%;display:grid;place-items:center;opacity:.65}
+.hero-decoration:before,.hero-decoration:after{content:"";position:absolute;inset:20px;border:1px solid rgba(216,182,106,.2);border-radius:50%}
+.hero-decoration:after{transform:rotate(45deg)}
+.hero-decoration i{font-size:100px;color:rgba(216,182,106,.5)}
+
+/* DATE */
+.date-wrap{position:relative;z-index:5;margin-top:-42px}
+.date-card{background:white;border:1px solid var(--border);border-radius:17px;box-shadow:var(--shadow);padding:20px 25px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.date-item{display:flex;align-items:center;gap:13px}
+.date-icon{width:45px;height:45px;border-radius:13px;display:grid;place-items:center;background:#edf4ee;color:var(--green);font-size:19px}
+.date-item small{display:block;color:var(--muted);font-size:11px}
+.date-item strong{font-size:14px;color:var(--dark2)}
+.date-divider{height:38px;width:1px;background:var(--border)}
+
+/* SECTIONS */
+.section{padding:65px 0}
+.section-heading{margin-bottom:28px}
+.section-heading .eyebrow-title{color:#a27d35;font-size:12px;font-weight:900}
+.section-heading h2{font-size:clamp(24px,3vw,32px);font-weight:900;color:var(--dark2);margin:5px 0}
+.section-heading p{color:var(--muted);font-size:13px;line-height:2}
+.heading-row{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}
+.text-link{color:#a27d35;font-size:12px;font-weight:800}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.stat-card{background:white;border:1px solid var(--border);border-radius:17px;padding:22px;box-shadow:0 5px 20px rgba(0,0,0,.025)}
+.stat-top{display:flex;align-items:center;justify-content:space-between}
+.stat-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:19px;background:#edf4ee;color:var(--green)}
+.stat-card:nth-child(2) .stat-icon{background:#fbf3df;color:#a27d35}
+.stat-card:nth-child(3) .stat-icon{background:#edf0f8;color:#536b9b}
+.stat-card small{color:var(--muted);font-size:11px}
+.stat-card h3{font-size:25px;color:var(--dark2);margin-top:12px}
+.stat-card p{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* DASHBOARD */
+.dashboard-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:25px}
+.panel{background:white;border:1px solid var(--border);border-radius:18px;padding:25px;box-shadow:0 5px 20px rgba(0,0,0,.025)}
+.panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+.panel-heading h3{font-size:17px;color:var(--dark2)}
+.panel-heading i{color:#b18b42;margin-left:7px}
+.panel-heading a{font-size:11px;color:#a27d35;font-weight:800}
+.progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.progress-info span{font-size:12px;color:#66766d}
+.progress-info strong{font-size:14px;color:var(--green)}
+.progress-track{height:10px;background:#edf1eb;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#155c45,#d8b66a);border-radius:20px;transition:width .4s}
+.goal-list{display:grid;gap:12px}
+.goal-item{display:flex;align-items:center;gap:12px;padding:12px 13px;background:#f8faf7;border:1px solid #edf1eb;border-radius:12px;transition:.2s}
+.goal-item:hover{border-color:#d9c58f}
+.goal-item input{width:18px;height:18px;accent-color:#155c45;cursor:pointer;flex-shrink:0}
+.goal-item label{flex:1;font-size:12px;font-weight:700;cursor:pointer}
+.goal-item.done label{text-decoration:line-through;color:#9aa69e}
+.goal-item .goal-icon{color:#b18b42;font-size:15px;width:20px;text-align:center}
+.goal-note{font-size:10px;color:var(--muted);margin-top:15px;line-height:1.8}
+
+/* QUOTE */
+.quote-panel{background:linear-gradient(140deg,#0a2b22,#15543e);color:white;position:relative;overflow:hidden;border:0}
+.quote-panel:after{content:"۞";position:absolute;left:15px;bottom:-50px;font-size:170px;color:rgba(255,255,255,.035)}
+.quote-panel .panel-heading h3{color:white}
+.quote-panel .panel-heading i{color:var(--gold)}
+.quote-arabic{font-family:'Amiri',serif;color:#f3e4bc;font-size:27px;line-height:2.1;text-align:center;margin:15px 0}
+.quote-translation{text-align:center;color:#c6d8ce;font-size:12px;line-height:2}
+.quote-source{text-align:center;color:var(--gold);font-size:11px;margin-top:14px}
+
+/* ADHKAR DASHBOARD */
+.adhkar-dashboard{
+  margin-top:25px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:0 5px 20px rgba(0,0,0,.025);
+}
+.adhkar-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.adhkar-stat{
+  background:#f8faf7;
+  border:1px solid #edf1eb;
+  border-radius:13px;
+  padding:18px;
+}
+.adhkar-stat small{color:var(--muted);font-size:11px}
+.adhkar-stat strong{
+  display:block;
+  color:var(--dark2);
+  font-size:25px;
+  margin-top:8px;
+}
+.adhkar-progress{margin-top:22px}
+.adhkar-progress .progress-track{margin-top:10px}
+.adhkar-progress-note{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:10px;
+  line-height:1.8;
+}
+@media(max-width:600px){
+  .adhkar-stats{grid-template-columns:1fr}
+  .adhkar-dashboard{padding:18px}
+}
+
+/* RECITATION */
+.recitation-panel{margin-top:25px;background:white;border:1px solid var(--border);border-radius:18px;padding:25px;box-shadow:0 5px 20px rgba(0,0,0,.025)}
+.recitation-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}
+.recitation-stat{background:#f8faf7;border:1px solid #edf1eb;border-radius:13px;padding:17px}
+.recitation-stat small{color:var(--muted);font-size:11px}
+.recitation-stat strong{display:block;color:var(--dark2);font-size:25px;margin-top:7px}
+.last-session{background:#f8faf7;border:1px solid #edf1eb;border-radius:13px;padding:17px;line-height:2.1;margin-bottom:20px;font-size:13px}
+.session-history{display:grid;gap:10px}
+.session-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:#f8faf7;border-radius:11px;border:1px solid #edf1eb;font-size:12px}
+.session-row strong{color:var(--dark2)}
+.session-row small{color:var(--muted)}
+.session-empty{padding:20px;text-align:center;color:var(--muted);background:#f8faf7;border-radius:12px;font-size:12px}
+.refresh-sessions{border:1px solid #d8c48f;background:white;color:#a27d35;border-radius:9px;padding:8px 13px;cursor:pointer;font-size:11px;font-weight:800}
+.refresh-sessions:hover{background:#fbf3df}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service-card{background:white;border:1px solid var(--border);border-radius:17px;padding:23px;transition:.3s;position:relative;overflow:hidden}
+.service-card:after{content:"";position:absolute;bottom:0;right:0;height:3px;width:0;background:var(--gold);transition:.3s}
+.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#e5d7b8}
+.service-card:hover:after{width:100%}
+.service-icon{width:51px;height:51px;border-radius:15px;display:grid;place-items:center;background:#edf4ee;color:var(--green);font-size:21px;margin-bottom:16px}
+.service-card:nth-child(2) .service-icon,.service-card:nth-child(6) .service-icon{background:#fbf3df;color:#a27d35}
+.service-card h3{font-size:16px;color:var(--dark2);margin-bottom:7px}
+.service-card p{font-size:11px;color:var(--muted);line-height:2;min-height:43px}
+.service-link{display:inline-flex;align-items:center;gap:8px;color:#a27d35;font-size:11px;font-weight:900;margin-top:15px}
+
+/* FOOTER */
+footer{background:#061a16;color:white;padding:45px 0 20px;margin-top:25px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:35px;padding-bottom:30px}
+.footer-brand p{font-size:12px;color:#aabbb2;line-height:2.2;margin-top:15px;max-width:370px}
+.footer-column h3{font-size:14px;color:var(--gold);margin-bottom:15px}
+.footer-column a{display:block;color:#b8c8bf;font-size:11px;margin-bottom:10px}
+.footer-column a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;text-align:center;color:#91a49a;font-size:11px;line-height:2}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .nav-links{gap:11px}.nav-links a{font-size:11px}
+  .hero-decoration{left:2%;width:210px;height:210px}
+  .hero-decoration i{font-size:75px}
+}
+@media(max-width:850px){
+  .menu-btn{display:block}
+  .nav-links{display:none;position:absolute;top:76px;right:0;left:0;background:#09271f;padding:18px 5%;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid rgba(216,182,106,.15)}
+  .nav-links.active{display:flex}
+  .nav-links a{display:block;padding:11px;font-size:13px}
+  .hero-decoration{opacity:.14}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .dashboard-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .navbar{min-height:70px}.nav-links{top:70px}
+  .logo{font-size:16px}.logo-icon{width:39px;height:39px}
+  .hero{padding:55px 0 85px}.hero h1{font-size:36px}.hero p{font-size:12px}
+  .hero-decoration{display:none}
+  .hero-buttons{flex-direction:column;align-items:stretch}.btn{width:100%}
+  .date-card{padding:17px}.date-divider{display:none}.date-item{width:100%}
+  .stats-grid{grid-template-columns:1fr}.services-grid{grid-template-columns:1fr}
+  .section{padding:48px 0}.panel{padding:19px}
+  .footer-grid{grid-template-columns:1fr;gap:25px}
+  .heading-row{align-items:start;flex-direction:column}
+  .recitation-stats{grid-template-columns:1fr}
+  .recitation-panel{padding:18px}
+  .session-row{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><i class="fa-solid fa-moon"></i></div>
+      <span data-translate="footerTitle">منصتنا الإسلامية</span>
+    </a>
+
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active" data-translate="home">الرئيسية</a></li>
+        <li><a href="quran.html" data-translate="quran">القرآن الكريم</a></li>
+        <li><a href="adhkar.html" data-translate="adhkar">الأذكار</a></li>
+        <li><a href="prayer.html" data-translate="prayer">مواقيت الصلاة</a></li>
+        <li><a href="hadith.html" data-translate="hadith">الأحاديث</a></li>
+        <li><a href="library.html" data-translate="library">المكتبة الإسلامية</a></li>
+        <li><a href="events.html" data-translate="events">المناسبات</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="language-btn" data-language-button onclick="toggleLanguage()">English</button>
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <i class="fa-solid fa-star-and-crescent"></i>
+          <span data-translate="welcome">مرحبًا بك في منصتنا الإسلامية</span>
+        </div>
+
+        <h1 data-translate="heroTitle">نورٌ وهدايةٌ في كل يوم</h1>
+        <div class="hero-subtitle" data-translate="heroSubtitle">رحلتك إلى الطمأنينة تبدأ من هنا</div>
+        <p data-translate="heroText">
+          اجعل القرآن والذكر والعلم جزءًا من يومك. اكتشف أدوات تساعدك على القراءة والتعلم والمتابعة في مكان واحد.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="quran.html" class="btn btn-primary">
+            <i class="fa-solid fa-book-quran"></i>
+            <span data-translate="startQuran">ابدأ رحلتك مع القرآن</span>
+          </a>
+          <a href="#dashboard" class="btn btn-outline">
+            <span data-translate="myDashboard">لوحة متابعتي</span>
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-decoration"><i class="fa-solid fa-moon"></i></div>
+  </section>
+
+  <section class="date-wrap">
+    <div class="container">
+      <div class="date-card">
+        <div class="date-item">
+          <div class="date-icon"><i class="fa-regular fa-calendar"></i></div>
+          <div><small data-translate="todayDate">تاريخ اليوم</small><strong id="gregorianDate">--</strong></div>
+        </div>
+        <div class="date-divider"></div>
+        <div class="date-item">
+          <div class="date-icon"><i class="fa-solid fa-moon"></i></div>
+          <div><small data-translate="hijriDate">التاريخ الهجري</small><strong id="hijriDate">--</strong></div>
+        </div>
+        <div class="date-divider"></div>
+        <div class="date-item">
+          <div class="date-icon"><i class="fa-regular fa-clock"></i></div>
+          <div><small data-translate="currentTime">الوقت الآن</small><strong id="currentTime">--:--</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dashboard">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow-title" data-translate="dashboardLabel">مساحتك الشخصية</span>
+        <h2 data-translate="dashboardTitle">لوحة متابعتك اليومية</h2>
+        <p data-translate="dashboardText">تابع أهدافك واجعل كل يوم خطوة جديدة في رحلتك.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+            <small data-translate="dailyCompletion">إنجاز اليوم</small>
+          </div>
+          <h3 id="completionNumber">0%</h3>
+          <p data-translate="dailyCompletionDesc">نسبة إتمام أهدافك اليومية</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon"><i class="fa-solid fa-check-double"></i></div>
+            <small data-translate="completedTasks">المهام المكتملة</small>
+          </div>
+          <h3 id="completedNumber">0 / 5</h3>
+          <p data-translate="completedTasksDesc">عدد الأهداف التي أنجزتها اليوم</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <small data-translate="dailyReminder">ابدأ من جديد</small>
+          </div>
+          <h3 data-translate="everyDay">كل يوم</h3>
+          <p data-translate="dailyReminderDesc">القليل المستمر خير من الكثير المنقطع</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <h3><i class="fa-solid fa-bullseye"></i><span data-translate="dailyGoals">أهدافك اليومية</span></h3>
+            <span class="text-link" data-translate="trackProgress">تابع إنجازك</span>
+          </div>
+
+          <div class="progress-info">
+            <span data-translate="goalProgress">تقدم الأهداف</span>
+            <strong id="progressLabel">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+          <div class="goal-list" id="goalList" style="margin-top:20px">
+            <div class="goal-item" id="goalItem1">
+              <i class="goal-icon fa-solid fa-book-quran"></i>
+              <label for="goal1" data-translate="goalQuran">قراءة ورد من القرآن</label>
+              <input type="checkbox" id="goal1" data-goal="1">
+            </div>
+            <div class="goal-item" id="goalItem2">
+              <i class="goal-icon fa-solid fa-hands-praying"></i>
+              <label for="goal2" data-translate="goalAdhkar">أذكار الصباح والمساء</label>
+              <input type="checkbox" id="goal2" data-goal="2">
+            </div>
+            <div class="goal-item" id="goalItem3">
+              <i class="goal-icon fa-solid fa-mosque"></i>
+              <label for="goal3" data-translate="goalPrayer">المحافظة على الصلاة</label>
+              <input type="checkbox" id="goal3" data-goal="3">
+            </div>
+            <div class="goal-item" id="goalItem4">
+              <i class="goal-icon fa-solid fa-headphones"></i>
+              <label for="goal4" data-translate="goalLearning">تعلم شيء جديد</label>
+              <input type="checkbox" id="goal4" data-goal="4">
+            </div>
+            <div class="goal-item" id="goalItem5">
+              <i class="goal-icon fa-solid fa-heart"></i>
+              <label for="goal5" data-translate="goalGoodDeed">عمل صالح أو صدقة</label>
+              <input type="checkbox" id="goal5" data-goal="5">
+            </div>
+          </div>
+          <p class="goal-note" data-translate="goalNote">يتم حفظ إنجازاتك على هذا الجهاز، وتبدأ قائمة جديدة تلقائيًا مع كل يوم.</p>
+        </div>
+
+        <div class="panel quote-panel">
+          <div class="panel-heading">
+            <h3><i class="fa-solid fa-star"></i><span data-translate="dailyVerseTitle">نور يومك</span></h3>
+          </div>
+          <div class="quote-arabic" data-translate="dailyVerse">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div>
+          <p class="quote-translation" data-translate="dailyVerseMeaning">ألا بذكر الله تسكن القلوب وتطمئن.</p>
+          <div class="quote-source" data-translate="dailyVerseSource">سورة الرعد - الآية 28</div>
+        </div>
+      </div>
+<!-- نظام المستويات -->
+<section class="adhkar-dashboard" id="levelDashboard">
+  <div class="panel-heading">
+    <h3><i class="fa-solid fa-trophy"></i> مستواك وإنجازاتك</h3>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:16px">
+    <div style="font-size:42px" id="levelIcon">🌱</div>
+    <div>
+      <h2 id="levelName" style="color:#155c45">بداية الخير</h2>
+      <p id="levelPoints" style="color:#87958c;font-size:12px">0 نقطة</p>
+    </div>
+  </div>
+
+  <div class="adhkar-progress">
+    <div class="progress-info">
+      <span>تقدمك للمستوى التالي</span>
+      <strong id="levelProgressText">0%</strong>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="levelProgressFill"></div>
+    </div>
+    <p class="adhkar-progress-note" id="nextLevelText">
+      ابدأ رحلتك واجمع النقاط.
+    </p>
+  </div>
+</section>
+<!-- لوحة متابعة الأذكار -->
+<section class="adhkar-dashboard">
+  <div class="panel-heading">
+    <h3><i class="fa-solid fa-hands-praying"></i> متابعة الأذكار</h3>
+    <a href="adhkar.html">افتح صفحة الأذكار ←</a>
+  </div>
+
+  <div class="adhkar-stats">
+    <div class="adhkar-stat">
+      <small>إجمالي نقاط الأذكار</small>
+      <strong id="adhkarPoints">0</strong>
+    </div>
+
+    <div class="adhkar-stat">
+      <small>الأذكار المكتملة اليوم</small>
+      <strong id="adhkarCompleted">0 / 84</strong>
+    </div>
+
+    <div class="adhkar-stat">
+      <small>إنجاز الأذكار اليوم</small>
+      <strong id="adhkarPercent">0%</strong>
+    </div>
+  </div>
+
+  <div class="adhkar-progress">
+    <div class="progress-info">
+      <span>تقدمك في الأذكار</span>
+      <strong id="adhkarProgressText">0 / 84</strong>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="adhkarProgressFill"></div>
+    </div>
+
+    <p class="adhkar-progress-note">
+      استمر في الذكر، وكلما تسجل ذكرًا مكتملًا تتحدث نقاطك وإنجازاتك هنا.
+    </p>
+  </div>
+</section>
+
+      <!-- لوحة متابعة التسميع الذكي -->
+      <section class="recitation-panel">
+        <div class="panel-heading">
+          <h3><i class="fa-solid fa-microphone-lines"></i> متابعة التسميع الذكي</h3>
+          <button class="refresh-sessions" id="refreshRecitation" type="button">
+            <i class="fa-solid fa-rotate"></i> تحديث البيانات
+          </button>
+        </div>
+
+        <div class="recitation-stats">
+          <div class="recitation-stat">
+            <small>إجمالي جلسات التسميع</small>
+            <strong id="totalSessions">0</strong>
+          </div>
+          <div class="recitation-stat">
+            <small>إجمالي الآيات المسَمَّعة</small>
+            <strong id="totalVerses">0</strong>
+          </div>
+          <div class="recitation-stat">
+            <small>الأخطاء المؤكدة</small>
+            <strong id="totalMistakes">0</strong>
+          </div>
+        </div>
+
+        <div class="panel-heading">
+          <h3><i class="fa-solid fa-clock-rotate-left"></i> آخر جلسة</h3>
+          <a href="server/quran-tarteel.html">ابدأ جلسة جديدة ←</a>
+        </div>
+
+        <div class="last-session" id="lastSession">
+          لم تسجل أي جلسة تسميع حتى الآن.
+        </div>
+
+        <div class="panel-heading">
+          <h3><i class="fa-solid fa-list"></i> سجل جلسات التسميع</h3>
+        </div>
+
+        <div class="session-history" id="sessionHistory">
+          <div class="session-empty">لا توجد جلسات مسجلة حتى الآن.</div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" id="services" style="padding-top:10px">
+    <div class="container">
+      <div class="heading-row">
+        <div class="section-heading" style="margin:0">
+          <span class="eyebrow-title" data-translate="servicesLabel">اكتشف المنصة</span>
+          <h2 data-translate="servicesTitle">أقسام منصتنا</h2>
+          <p data-translate="servicesText">كل ما تحتاجه في رحلتك اليومية مع القرآن والسنة.</p>
+        </div>
+        <a href="quran.html" class="text-link" data-translate="exploreQuran">ابدأ بالقرآن ←</a>
+      </div>
+
+      <div class="services-grid">
+        <a href="quran.html" class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-book-quran"></i></div>
+          <h3 data-translate="quranTitle">القرآن الكريم</h3>
+          <p data-translate="quranText">اقرأ سور القرآن الكريم وابحث عن السورة التي تريدها.</p>
+          <span class="service-link"><span data-translate="quranButton">افتح القرآن</span><i class="fa-solid fa-arrow-left"></i></span>
+        </a>
+
+        <a href="server/quran-tarteel.html" class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+          <h3 data-translate="recitationTitle">التسميع الذكي</h3>
+          <p data-translate="recitationText">راجع حفظك للقرآن باستخدام أداة التسميع.</p>
+          <span class="service-link"><span data-translate="recitationButton">ابدأ التسميع</span><i class="fa-solid fa-arrow-left"></i></span>
+        </a>
+
+        <a href="adhkar.html" class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-hands-praying"></i></div>
+          <h3 data-translate="adhkarTitle">الأذكار</h3>
+          <p data-translate="adhkarText">أذكار الصباح والمساء والنوم وبعد الصلاة.</p>
+          <span class="service-link"><span data-translate="adhkarButton">افتح الأذكار</span><i class="fa-solid fa-arrow-left"></i></span>
+        </a>
+
+        <a href="prayer.html" class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-mosque"></i></div>
+          <h3 data-translate="prayerTitle">مواقيت الصلاة</h3>
+          <p data-translate="prayerText">تعرف على مواقيت الصلاة من صفحة الصلاة.</p>
+          <span class="service-link"><span data-translate="prayerButton">مواقيت الصلاة</span><i class="fa-solid fa-arrow-left"></i></span>
+        </a>
+
+        <a href="hadith.html" class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-scroll"></i></div>
+          <h3 data-translate="hadithTitle">الأحاديث النبوية</h3>
+          <p data-translate="hadithText">تعرف على أحاديث الرسول ﷺ ومصادرها.</p>
+          <span class="service-link"><span data-translate="hadithButton">اقرأ الأحاديث</span><i class="fa-solid fa-arrow-left"></i></span>
+        </a>
+
+        <a href="library.html" class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-book-open"></i></div>
+          <h3 data-translate="libraryTitle">المكتبة الإسلامية</h3>
+          <p data-translate="libraryText">كتب ومراجع إسلامية نافعة في مختلف العلوم.</p>
+          <span class="service-link"><span data-translate="libraryButton">افتح المكتبة</span><i class="fa-solid fa-arrow-left"></i></span>
+        </a>
+
+        <a href="events.html" class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-star-and-crescent"></i></div>
+          <h3 data-translate="eventsTitle">المناسبات الإسلامية</h3>
+          <p data-translate="eventsText">تعرف على المناسبات والأيام الإسلامية المهمة.</p>
+          <span class="service-link"><span data-translate="eventsButton">افتح المناسبات</span><i class="fa-solid fa-arrow-left"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-moon"></i></div>
+          <span data-translate="footerTitle">منصتنا الإسلامية</span>
+        </a>
+        <p data-translate="footerDescription">مساحة تجمع القرآن الكريم والسنة النبوية والأذكار والمعرفة الإسلامية، لتكون رفيقك في رحلتك اليومية.</p>
+      </div>
+
+      <div class="footer-column">
+        <h3 data-translate="quickLinks">روابط سريعة</h3>
+        <a href="index.html" data-translate="home">الرئيسية</a>
+        <a href="quran.html" data-translate="quran">القرآن الكريم</a>
+        <a href="adhkar.html" data-translate="adhkar">الأذكار</a>
+        <a href="prayer.html" data-translate="prayer">مواقيت الصلاة</a>
+      </div>
+
+      <div class="footer-column">
+        <h3 data-translate="moreLinks">المزيد</h3>
+        <a href="server/quran-tarteel.html" data-translate="recitationTitle">التسميع الذكي</a>
+        <a href="hadith.html" data-translate="hadith">الأحاديث النبوية</a>
+        <a href="library.html" data-translate="library">المكتبة الإسلامية</a>
+        <a href="events.html" data-translate="events">المناسبات الإسلامية</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p data-translate="footerText">نسأل الله أن يجعل هذا العمل خالصًا لوجهه الكريم.</p>
+      <p data-translate="copyright">جميع الحقوق محفوظة © 2026</p>
+    </div>
+  </div>
+</footer>
+
+<script src="language.js"></script>
+
+<script>
+/* قائمة الموبايل */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+  const icon = menuBtn.querySelector("i");
+  icon.classList.toggle("fa-bars");
+  icon.classList.toggle("fa-xmark");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    const icon = menuBtn.querySelector("i");
+    icon.classList.add("fa-bars");
+    icon.classList.remove("fa-xmark");
+  });
+});
+
+/* التاريخ والساعة */
+function updateDateTime(){
+  const lang = document.documentElement.lang === "en" ? "en" : "ar";
+  const locale = lang === "ar" ? "ar-EG" : "en-US";
+
+  document.getElementById("gregorianDate").textContent =
+    new Intl.DateTimeFormat(locale,{
+      weekday:"long",year:"numeric",month:"long",day:"numeric"
+    }).format(new Date());
+
+  try{
+    document.getElementById("hijriDate").textContent =
+      new Intl.DateTimeFormat(
+        lang === "ar" ? "ar-SA-u-ca-islamic" : "en-u-ca-islamic",
+        {year:"numeric",month:"long",day:"numeric"}
+      ).format(new Date());
+  }catch(error){
+    document.getElementById("hijriDate").textContent = "--";
+  }
+
+  document.getElementById("currentTime").textContent =
+    new Intl.DateTimeFormat(locale,{
+      hour:"2-digit",minute:"2-digit",second:"2-digit"
+    }).format(new Date());
+}
+
+/* أهداف اليوم */
+const goalInputs = document.querySelectorAll("[data-goal]");
+const goalStorageKey = "islamicDailyGoals";
+const dateStorageKey = "islamicDailyGoalsDate";
+
+function getTodayKey(){
+  const now = new Date();
+  return `${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
+}
+
+function loadGoals(){
+  const today = getTodayKey();
+  const savedDate = localStorage.getItem(dateStorageKey);
+
+  if(savedDate !== today){
+    localStorage.setItem(dateStorageKey,today);
+    localStorage.setItem(goalStorageKey,JSON.stringify({}));
+  }
+
+  let saved = {};
+  try{
+    saved = JSON.parse(localStorage.getItem(goalStorageKey) || "{}");
+  }catch(error){
+    saved = {};
+  }
+
+  goalInputs.forEach(input => {
+    input.checked = saved[input.dataset.goal] === true;
+    updateGoalStyle(input);
+    input.addEventListener("change",saveGoals);
+  });
+
+  updateProgress();
+}
+
+function updateGoalStyle(input){
+  const item = input.closest(".goal-item");
+  if(item) item.classList.toggle("done",input.checked);
+}
+
+function saveGoals(){
+  const saved = {};
+  goalInputs.forEach(input => {
+    saved[input.dataset.goal] = input.checked;
+    updateGoalStyle(input);
+  });
+  localStorage.setItem(goalStorageKey,JSON.stringify(saved));
+  localStorage.setItem(dateStorageKey,getTodayKey());
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = goalInputs.length;
+  const completed = [...goalInputs].filter(input => input.checked).length;
+  const percent = total ? Math.round((completed/total)*100) : 0;
+
+  document.getElementById("completionNumber").textContent = percent + "%";
+  document.getElementById("completedNumber").textContent = `${completed} / ${total}`;
+  document.getElementById("progressLabel").textContent = percent + "%";
+  document.getElementById("progressFill").style.width = percent + "%";
+}
+
+/* أسماء السور */
+const surahNames = [
+  "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف",
+  "الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر",
+  "النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون",
+  "النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+  "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر",
+  "غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد",
+  "الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن",
+  "الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة",
+  "المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة",
+  "المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان",
+  "المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين",
+  "الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+  "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة",
+  "الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل",
+  "قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص",
+  "الفلق","الناس"
+];
+
+function getSurahName(number){
+  const index = Number(number) - 1;
+  return surahNames[index] || "سورة غير محددة";
+}
+
+function formatSessionDate(dateValue){
+  if(!dateValue) return "تاريخ غير محدد";
+
+  const date = new Date(dateValue);
+  if(Number.isNaN(date.getTime())) return "تاريخ غير محدد";
+
+  return new Intl.DateTimeFormat("ar-EG",{
+    dateStyle:"medium",
+    timeStyle:"short"
+  }).format(date);
+}
+
+/* إنشاء عنصر نصي آمن */
+function addTextElement(parent,tag,className,text){
+  const element = document.createElement(tag);
+  if(className) element.className = className;
+  element.textContent = text;
+  parent.appendChild(element);
+  return element;
+}
+
+/* تحميل بيانات التسميع من المتصفح */
+function loadRecitationDashboard(){
+  const totalSessionsElement = document.getElementById("totalSessions");
+  const totalVersesElement = document.getElementById("totalVerses");
+  const totalMistakesElement = document.getElementById("totalMistakes");
+  const lastSessionElement = document.getElementById("lastSession");
+  const historyElement = document.getElementById("sessionHistory");
+
+  let sessions = [];
+
+  try{
+    const savedData = JSON.parse(localStorage.getItem("tilawaSessions") || "[]");
+    sessions = Array.isArray(savedData) ? savedData : [];
+  }catch(error){
+    sessions = [];
+    console.error("تعذر قراءة سجل التسميع:",error);
+  }
+
+  const totalSessions = sessions.length;
+
+  const totalVerses = sessions.reduce((sum,session) => {
+    const from = Number(session.from);
+    const to = Number(session.to);
+
+    if(Number.isFinite(from) && Number.isFinite(to) && to >= from){
+      return sum + (to - from + 1);
+    }
+    return sum;
+  },0);
+
+  const totalMistakes = sessions.reduce((sum,session) => {
+    const mistakes = Number(session.mistakes);
+    return sum + (Number.isFinite(mistakes) && mistakes > 0 ? mistakes : 0);
+  },0);
+
+  totalSessionsElement.textContent = totalSessions.toLocaleString("ar-EG");
+  totalVersesElement.textContent = totalVerses.toLocaleString("ar-EG");
+  totalMistakesElement.textContent = totalMistakes.toLocaleString("ar-EG");
+
+  /* ترتيب الجلسات من الأحدث إلى الأقدم */
+  const sortedSessions = [...sessions].sort((a,b) => {
+    return new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
+
+  /* آخر جلسة */
+  lastSessionElement.textContent = "";
+
+  if(sortedSessions.length === 0){
+    lastSessionElement.textContent = "لم تسجل أي جلسة تسميع حتى الآن.";
+  }else{
+    const latest = sortedSessions[0];
+    const surah = getSurahName(latest.surah);
+    const from = Number(latest.from) || 0;
+    const to = Number(latest.to) || 0;
+    const verses = from > 0 && to >= from ? to - from + 1 : 0;
+    const mistakes = Number(latest.mistakes) || 0;
+
+    addTextElement(
+      lastSessionElement,
+      "strong",
+      "",
+      `سورة ${surah}`
+    );
+
+    addTextElement(
+      lastSessionElement,
+      "div",
+      "",
+      `الآيات: ${from || "؟"} إلى ${to || "؟"}`
+    );
+
+    addTextElement(
+      lastSessionElement,
+      "div",
+      "",
+      `عدد الآيات: ${verses.toLocaleString("ar-EG")}`
+    );
+
+    addTextElement(
+      lastSessionElement,
+      "div",
+      "",
+      `الأخطاء المؤكدة: ${mistakes.toLocaleString("ar-EG")}`
+    );
+
+    addTextElement(
+      lastSessionElement,
+      "small",
+      "",
+      `التاريخ: ${formatSessionDate(latest.date)}`
+    );
+  }
+
+  /* آخر خمس جلسات */
+  historyElement.textContent = "";
+
+  if(sortedSessions.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "session-empty";
+    empty.textContent = "لا توجد جلسات مسجلة حتى الآن. ابدأ أول جلسة تسميع!";
+    historyElement.appendChild(empty);
+    return;
+  }
+
+  sortedSessions.slice(0,5).forEach(session => {
+    const row = document.createElement("div");
+    row.className = "session-row";
+
+    const details = document.createElement("div");
+
+    addTextElement(
+      details,
+      "strong",
+      "",
+      `سورة ${getSurahName(session.surah)}`
+    );
+
+    addTextElement(
+      details,
+      "div",
+      "",
+      `من الآية ${Number(session.from) || "؟"} إلى ${Number(session.to) || "؟"}`
+    );
+
+    const meta = document.createElement("div");
+
+    addTextElement(
+      meta,
+      "small",
+      "",
+      formatSessionDate(session.date)
+    );
+
+    addTextElement(
+      meta,
+      "div",
+      "",
+      `الأخطاء: ${(Number(session.mistakes) || 0).toLocaleString("ar-EG")}`
+    );
+
+    row.appendChild(details);
+    row.appendChild(meta);
+    historyElement.appendChild(row);
+  });
+}
+
+/* ربط لوحة الأذكار ببيانات صفحة adhkar.html */
+function loadAdhkarDashboard(){
+    /* نظام المستويات */
+function updateUserLevel(){
+  const points = Math.max(
+    0,
+    Number(localStorage.getItem("adhkarTotalPointsV2") || 0)
+  );
+
+  const levels = [
+    {name:"بداية الخير",icon:"🌱",min:0},
+    {name:"محب الذكر",icon:"🌿",min:200},
+    {name:"صاحب الهمة",icon:"⭐",min:500},
+    {name:"سابق بالخيرات",icon:"🏆",min:1000}
+  ];
+
+  let current = levels[0];
+  let next = null;
+
+  for(let i = 0; i < levels.length; i++){
+    if(points >= levels[i].min){
+      current = levels[i];
+      next = levels[i+1] || null;
+    }
+  }
+
+  document.getElementById("levelIcon").textContent = current.icon;
+  document.getElementById("levelName").textContent = current.name;
+  document.getElementById("levelPoints").textContent =
+    points.toLocaleString("ar-EG") + " نقطة";
+
+  let percent = 100;
+
+  if(next){
+    percent = Math.round(
+      ((points-current.min)/(next.min-current.min))*100
+    );
+
+    document.getElementById("nextLevelText").textContent =
+      "متبقي " + (next.min-points) + " نقطة للوصول إلى " + next.name;
+  }else{
+    document.getElementById("nextLevelText").textContent =
+      "وصلت إلى أعلى مستوى حاليًا. استمر في الخير!";
+  }
+
+  document.getElementById("levelProgressText").textContent =
+    percent + "%";
+
+  document.getElementById("levelProgressFill").style.width =
+    percent + "%";
+}
+
+window.addEventListener("focus",updateUserLevel);
+window.addEventListener("pageshow",updateUserLevel);
+window.addEventListener("storage",updateUserLevel);
+
+updateUserLevel();
+  let points = 0;
+  let completed = 0;
+
+  try {
+    points = Number(
+      localStorage.getItem("adhkarTotalPointsV2") || 0
+    );
+
+    const saved = JSON.parse(
+      localStorage.getItem("adhkarProgressV2") || "null"
+    );
+
+    const today = new Date();
+    const todayKey =
+      today.getFullYear() + "-" +
+      String(today.getMonth()+1).padStart(2,"0") + "-" +
+      String(today.getDate()).padStart(2,"0");
+
+    if(saved && saved.date === todayKey){
+      completed = Object.keys(
+        saved.completedBonus || {}
+      ).length;
+    }
+  } catch(error) {
+    console.error("تعذر تحميل بيانات الأذكار:", error);
+  }
+
+  const total = 84;
+  const percent = Math.min(100, Math.round((completed / total) * 100));
+
+  document.getElementById("adhkarPoints").textContent =
+    points.toLocaleString("ar-EG");
+
+  document.getElementById("adhkarCompleted").textContent =
+    completed + " / " + total;
+
+  document.getElementById("adhkarPercent").textContent =
+    percent + "%";
+
+  document.getElementById("adhkarProgressText").textContent =
+    completed + " / " + total;
+
+  document.getElementById("adhkarProgressFill").style.width =
+    percent + "%";
+}
+
+/* تحديث البيانات عند الرجوع للصفحة */
+window.addEventListener("focus", loadAdhkarDashboard);
+window.addEventListener("pageshow", loadAdhkarDashboard);
+document.addEventListener("visibilitychange", () => {
+  if(!document.hidden) loadAdhkarDashboard();
+});
+
+/* استقبال تحديثات الأذكار من تبويبات أخرى */
+window.addEventListener("storage", event => {
+  if(
+    event.key === "adhkarProgressV2" ||
+    event.key === "adhkarTotalPointsV2"
+  ){
+    loadAdhkarDashboard();
+  }
+});
+
+/* زر تحديث سجل التسميع */
+document.getElementById("refreshRecitation").addEventListener("click",() => {
+  loadRecitationDashboard();
+});
+
+/* تحديث اللغة والتاريخ عند تغيير اللغة */
+const originalApplyLanguage = window.applyLanguage;
+
+if(typeof originalApplyLanguage === "function"){
+  window.applyLanguage = function(lang){
+    originalApplyLanguage(lang);
+    updateDateTime();
+  };
+}
+
+/* تشغيل الصفحة */
+loadGoals();
+updateDateTime();
+loadRecitationDashboard();
+setInterval(updateDateTime,1000);
+</script>
+
+</body>
+</html>

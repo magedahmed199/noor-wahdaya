@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأحاديث النبوية | منصتنا الإسلامية</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f7f5ed;
+    color: #183d32;
+}
+
+header {
+    background: #123b30;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #e5c477;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e5c477;
+}
+
+.language-btn {
+    background: #e5c477;
+    color: #123b30;
+    border: 0;
+    padding: 10px 18px;
+    border-radius: 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(135deg, #123b30, #1d5a45);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    color: #e5c477;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    line-height: 2;
+    color: #eee;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 16px;
+    margin-bottom: 25px;
+    outline: none;
+}
+
+.search-box:focus {
+    border-color: #b99545;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filters button {
+    border: 1px solid #1d5a45;
+    background: white;
+    color: #1d5a45;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: #1d5a45;
+    color: white;
+}
+
+.hadith-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 18px;
+    border-right: 5px solid #c5a45c;
+    box-shadow: 0 5px 18px #00000008;
+}
+
+.hadith-card h3 {
+    color: #b18b3e;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.hadith-text {
+    font-size: 20px;
+    line-height: 2.2;
+    color: #263e35;
+    margin-bottom: 18px;
+}
+
+.source {
+    color: #777;
+    font-size: 13px;
+    border-top: 1px solid #eee;
+    padding-top: 14px;
+}
+
+.empty {
+    text-align: center;
+    padding: 40px;
+    color: #777;
+    display: none;
+}
+
+footer {
+    background: #123b30;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+    line-height: 2;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hadith-text {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☪ منصتنا الإسلامية</div>
+
+    <nav>
+        <a href="index.html" data-translate="home">الرئيسية</a>
+        <a href="quran.html" data-translate="quran">القرآن الكريم</a>
+        <a href="adhkar.html" data-translate="adhkar">الأذكار</a>
+        <a href="prayer.html" data-translate="prayer">مواقيت الصلاة</a>
+        <a href="hadith.html" data-translate="hadith">الأحاديث</a>
+
+        <button class="language-btn" id="languageButton" onclick="toggleHadithLanguage()">
+            English
+        </button>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1 id="heroTitle">الأحاديث النبوية الشريفة</h1>
+    <p id="heroText">من هدي النبي ﷺ نتعلم، وبسنته نهتدي</p>
+    <p id="heroDescription">اقرأ الأحاديث النبوية وابحث عن الحديث الذي تريد</p>
+</section>
+
+<main class="container">
+
+    <input
+        type="text"
+        class="search-box"
+        id="searchInput"
+        placeholder="ابحث بكلمة من الحديث أو اسم المصدر..."
+    >
+
+    <div class="filters">
+
+        <button class="active" data-category="all" onclick="filterHadith('all', this)">
+            كل الأحاديث
+        </button>
+
+        <button data-category="faith" onclick="filterHadith('faith', this)">
+            الإيمان
+        </button>
+
+        <button data-category="manners" onclick="filterHadith('manners', this)">
+            الأخلاق
+        </button>
+
+        <button data-category="knowledge" onclick="filterHadith('knowledge', this)">
+            العلم
+        </button>
+
+        <button data-category="worship" onclick="filterHadith('worship', this)">
+            العبادة
+        </button>
+
+    </div>
+
+    <div id="hadithContainer"></div>
+
+    <div class="empty" id="emptyMessage">
+        لا توجد أحاديث مطابقة لبحثك.
+    </div>
+
+</main>
+
+<footer>
+    <p id="footerTitle">منصتنا الإسلامية</p>
+    <p id="footerText">اللهم صل وسلم وبارك على سيدنا محمد ﷺ</p>
+</footer>
+
+<script src="language.js"></script>
+
+<script>
+
+// الأحاديث ومصادرها
+
+const hadiths = [
+    {
+        category: "faith",
+        title: "النية والإخلاص",
+        englishTitle: "Intention and Sincerity",
+        text: "إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى.",
+        source: "صحيح البخاري، حديث رقم 1، وصحيح مسلم، حديث رقم 1907.",
+        englishSource: "Sahih al-Bukhari, Hadith 1; Sahih Muslim, Hadith 1907."
+    },
+    {
+        category: "manners",
+        title: "حسن الكلام",
+        englishTitle: "Good Speech",
+        text: "من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت.",
+        source: "صحيح البخاري، حديث رقم 6018، وصحيح مسلم، حديث رقم 47.",
+        englishSource: "Sahih al-Bukhari, Hadith 6018; Sahih Muslim, Hadith 47."
+    },
+    {
+        category: "manners",
+        title: "محبة الخير للآخرين",
+        englishTitle: "Wishing Good for Others",
+        text: "لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه.",
+        source: "صحيح البخاري، حديث رقم 13، وصحيح مسلم، حديث رقم 45.",
+        englishSource: "Sahih al-Bukhari, Hadith 13; Sahih Muslim, Hadith 45."
+    },
+    {
+        category: "faith",
+        title: "النصيحة",
+        englishTitle: "Sincere Advice",
+        text: "الدين النصيحة.",
+        source: "صحيح مسلم، حديث رقم 55.",
+        englishSource: "Sahih Muslim, Hadith 55."
+    },
+    {
+        category: "manners",
+        title: "الكلمة الطيبة",
+        englishTitle: "A Good Word",
+        text: "الكلمة الطيبة صدقة.",
+        source: "صحيح البخاري، حديث رقم 2989، وصحيح مسلم، حديث رقم 1009.",
+        englishSource: "Sahih al-Bukhari, Hadith 2989; Sahih Muslim, Hadith 1009."
+    },
+    {
+        category: "worship",
+        title: "فضل الطهارة",
+        englishTitle: "The Virtue of Purification",
+        text: "الطهور شطر الإيمان.",
+        source: "صحيح مسلم، حديث رقم 223.",
+        englishSource: "Sahih Muslim, Hadith 223."
+    },
+    {
+        category: "manners",
+        title: "التيسير",
+        englishTitle: "Making Things Easy",
+        text: "يسروا ولا تعسروا، وبشروا ولا تنفروا.",
+        source: "صحيح البخاري، حديث رقم 69، وصحيح مسلم، حديث رقم 1734.",
+        englishSource: "Sahih al-Bukhari, Hadith 69; Sahih Muslim, Hadith 1734."
+    },
+    {
+        category: "knowledge",
+        title: "فضل طلب العلم",
+        englishTitle: "The Virtue of Seeking Knowledge",
+        text: "من سلك طريقًا يلتمس فيه علمًا، سهل الله له به طريقًا إلى الجنة.",
+        source: "صحيح مسلم، حديث رقم 2699.",
+        englishSource: "Sahih Muslim, Hadith 2699."
+    }
+];
+
+// ترجمات الصفحة
+
+const hadithTranslations = {
+
+    ar: {
+        heroTitle: "الأحاديث النبوية الشريفة",
+        heroText: "من هدي النبي ﷺ نتعلم، وبسنته نهتدي",
+        heroDescription: "اقرأ الأحاديث النبوية وابحث عن الحديث الذي تريد",
+        search: "ابحث بكلمة من الحديث أو اسم المصدر...",
+        categories: {
+            all: "كل الأحاديث",
+            faith: "الإيمان",
+            manners: "الأخلاق",
+            knowledge: "العلم",
+            worship: "العبادة"
+        },
+        source: "المصدر:",
+        empty: "لا توجد أحاديث مطابقة لبحثك.",
+        footerTitle: "منصتنا الإسلامية",
+        footerText: "اللهم صل وسلم وبارك على سيدنا محمد ﷺ"
+    },
+
+    en: {
+        heroTitle: "Prophetic Hadith",
+        heroText: "We learn from the guidance of Prophet Muhammad ﷺ",
+        heroDescription: "Read Prophetic Hadith and search for the Hadith you need",
+        search: "Search by Hadith text or source...",
+        categories: {
+            all: "All Hadith",
+            faith: "Faith",
+            manners: "Manners",
+            knowledge: "Knowledge",
+            worship: "Worship"
+        },
+        source: "Source:",
+        empty: "No Hadith found matching your search.",
+        footerTitle: "Our Islamic Platform",
+        footerText: "May Allah send peace and blessings upon Prophet Muhammad ﷺ"
+    }
+
+};
+
+let currentCategory = "all";
+
+// اللغة الحالية
+
+function getHadithLanguage() {
+    return localStorage.getItem("islamicLanguage") || "ar";
+}
+
+// تغيير اللغة
+
+function toggleHadithLanguage() {
+
+    const next = getHadithLanguage() === "ar" ? "en" : "ar";
+
+    localStorage.setItem("islamicLanguage", next);
+
+    if (typeof applyLanguage === "function") {
+        applyLanguage(next);
+    }
+
+    updateHadithLanguage();
+}
+
+// تطبيق اللغة
+
+function updateHadithLanguage() {
+
+    const lang = getHadithLanguage();
+    const t = hadithTranslations[lang] || hadithTranslations.ar;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+    document.getElementById("heroTitle").textContent = t.heroTitle;
+    document.getElementById("heroText").textContent = t.heroText;
+    document.getElementById("heroDescription").textContent = t.heroDescription;
+
+    document.getElementById("searchInput").placeholder = t.search;
+
+    document.getElementById("emptyMessage").textContent = t.empty;
+
+    document.getElementById("footerTitle").textContent = t.footerTitle;
+    document.getElementById("footerText").textContent = t.footerText;
+
+    document.getElementById("languageButton").textContent =
+        lang === "ar" ? "English" : "العربية";
+
+    document.querySelectorAll(".filters button").forEach(button => {
+        const category = button.dataset.category;
+        button.textContent = t.categories[category];
+    });
+
+    displayHadiths();
+}
+
+// عرض الأحاديث
+
+function displayHadiths() {
+
+    const lang = getHadithLanguage();
+    const t = hadithTranslations[lang] || hadithTranslations.ar;
+
+    const search = document.getElementById("searchInput").value.trim();
+    const container = document.getElementById("hadithContainer");
+    const empty = document.getElementById("emptyMessage");
+
+    container.innerHTML = "";
+
+    const filtered = hadiths.filter(hadith => {
+
+        const matchesCategory =
+            currentCategory === "all" ||
+            hadith.category === currentCategory;
+
+        const searchableText = [
+            hadith.text,
+            hadith.title,
+            hadith.source,
+            hadith.englishTitle,
+            hadith.englishSource
+        ].join(" ").toLowerCase();
+
+        const matchesSearch =
+            searchableText.includes(search.toLowerCase());
+
+        return matchesCategory && matchesSearch;
+    });
+
+    filtered.forEach(hadith => {
+
+        const card = document.createElement("article");
+        card.className = "hadith-card";
+
+        const title = document.createElement("h3");
+        title.textContent =
+            lang === "ar" ? hadith.title : hadith.englishTitle;
+
+        const text = document.createElement("p");
+        text.className = "hadith-text";
+        text.textContent = hadith.text;
+
+        const source = document.createElement("div");
+        source.className = "source";
+
+        source.textContent =
+            t.source + " " +
+            (lang === "ar" ? hadith.source : hadith.englishSource);
+
+        card.append(title, text, source);
+        container.appendChild(card);
+    });
+
+    empty.style.display = filtered.length ? "none" : "block";
+}
+
+// تصنيف الأحاديث
+
+function filterHadith(category, button) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    displayHadiths();
+}
+
+// البحث
+
+document.getElementById("searchInput")
+    .addEventListener("input", displayHadiths);
+
+// تشغيل الصفحة
+
+updateHadithLanguage();
+
+</script>
+
+</body>
+</html>
